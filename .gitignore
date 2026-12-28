@@ -1,0 +1,12 @@
+.lake/
+build.log
+*.aux
+*.out
+*.log.tmp
+__pycache__/
+.DS_Store
+dist/
+check/upper/rank
+check/**/*.json.gz
+check/upper/icarm9196.witness.json.xz
+check/descent/icarm9197.witness.json.xz

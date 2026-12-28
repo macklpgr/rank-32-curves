@@ -1,0 +1,7 @@
+9196 mask 0x1bd7f7c9 116 matching prime-ideal characters
+9196 test 8388833 528196 products [5758096, 8319742] bitmask 3
+9196 test 8388841 3214513 products [8344025, 726924] bitmask 1
+9197 mask 0x55975d5c 130 matching prime-ideal characters
+9197 test 8388617 3358532 products [6013970, 1624699, 4481762] bitmask 1
+9197 test 8388697 8037930 products [654182, 7124659, 1176055] bitmask 2
+9197 test 8388833 1306277 products [1721935, 3736587, 4414151] bitmask 6

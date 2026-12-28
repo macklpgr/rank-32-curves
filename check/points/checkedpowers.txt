@@ -1,0 +1,9 @@
+curve 9196 mask 0x1bd7f7c9 labels 209
+9196 all exceptional labels agree
+rows 432338 power 4 odd valuations [258232, 257907] characters [-1, -1]
+residues [[5758096, 8319742], [8344025, 726924]] signatures [3, 1]
+curve 9197 mask 0x55975d5c labels 199
+9197 all exceptional labels agree
+rows 206024 power 8 odd valuations [124417, 124684, 124548] characters [-1, -1, -1]
+residues [[6013970, 1624699, 4481762], [654182, 7124659, 1176055], [1721935, 3736587, 4414151]] signatures [1, 2, 6]
+negative embedding masks [7, 0, 1] unit sign span if sharp [0, 1, 6, 7]

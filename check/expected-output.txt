@@ -1,0 +1,140 @@
+9196.json: OK
+9197.json: OK
+upper/icarm9196.witness.json.xz: OK
+descent/icarm9197.witness.json.xz: OK
+upper/full-9196.txt.gz: OK
+upper/full-9197.txt.gz: OK
+upper/icarm9196.witness.json: JSON digest OK
+descent/icarm9197.witness.json: JSON digest OK
+9196: 32 points, no 2-torsion by p=61, matrix rank 32 over F2, Mordell–Weil rank >= 32
+  (prime, root) labels [(41, 3), (43, 1), (53, 36), (71, 44), (71, 52), (83, 51), (103, 96), (107, 61), (107, 89), (127, 0), (139, 44), (139, 97), (149, 35), (157, 10), (157, 91), (163, 43), (173, 107), (191, 18), (193, 33), (193, 87), (197, 70), (211, 29), (223, 137), (227, 95), (229, 42), (229, 109), (233, 133), (239, 2), (251, 189), (257, 60), (263, 48), (269, 19)]
+9197: 32 points, no 2-torsion by p=31, matrix rank 32 over F2, Mordell–Weil rank >= 32
+  (prime, root) labels [(29, 8), (47, 14), (53, 33), (79, 51), (103, 45), (103, 65), (131, 15), (131, 31), (149, 116), (157, 81), (163, 59), (167, 65), (167, 77), (173, 46), (179, 37), (193, 138), (197, 7), (197, 68), (211, 131), (211, 134), (227, 27), (227, 209), (229, 107), (233, 134), (241, 177), (257, 95), (263, 31), (293, 138), (307, 158), (311, 222), (313, 23), (317, 115)]
+9196 unit dimension 1 valuation costs {3: 1, 7: 1, 13: 1, 31: 1, 37: 1, 59: 1, 73: 1} total 8
+9197 unit dimension 2 valuation costs {2: 1, 3: 2, 13: 1, 37: 1, 41: 1, 61: 1, 73: 1, 83: 1, 181: 1, 199: 1, 347: 1} total 14
+{"verdict": "accepted", "reason": "", "witness": "icarm9196.witness.json.gz", "sha256": "59f52eb7381bf840611ffaa4d706ec77a63ae41f5b5fa8f85094fa1495ad60a3", "sha256_uncompressed": "2d4a839213697ae9c00a96dafd7481775f04408b27f93aadf45ddc40fa44efc3", "name": "036651c0d6c2", "curve": ["1", "1", "1", "-1665502704842954903813952010967659097755633814825165304153723234763", "903159541758221088321669684117993588532285671549025009465470930052535350715681260655555617969250681"], "rank_upper_bound": 32, "rank_lower_bound": 32, "r_proved": true, "rank": 32, "G": 24, "u": null, "n": null, "w": 1, "GRH": "yes", "method": "2-descent", "torsion": [], "hypothesis": "rank E(Q) <= rank_upper_bound assuming GRH for the Dedekind zeta functions of the unramified quadratic extensions of K, the cubic field of the 2-division polynomial of E (not GRH for L(E, s), not BSD); rank E(Q) >= rank_lower_bound unconditionally when r_proved", "statement": "Assuming the GRH, we have that rank E(Q) <= 32. As E(Q) has 32 independent rational points, we therefore have rank E(Q) = 32.", "checks": [{"check": "format", "ok": true, "info": ""}, {"check": "curve", "ok": true, "info": "the curve given"}, {"check": "s_primes", "ok": true, "info": "S and s_dropped partition {2} and the bad primes, 2 in S"}, {"check": "s_columns", "ok": true, "info": "every s_column lies above S"}, {"check": "local_primes", "ok": true, "info": "no elements: local data for primes of S only"}, {"check": "bad_primes_prime", "ok": true, "info": "19 primes, isprime (APRCL)"}, {"check": "minimal_model", "ok": true, "info": ""}, {"check": "disc_factored", "ok": true, "info": "the bad primes are exactly the primes of the minimal discriminant"}, {"check": "s_dropped", "ok": true, "info": "11 dropped primes: odd, bad, c_p as claimed and odd"}, {"check": "E2_trivial", "ok": true, "info": "2-division cubic irreducible: E(Q)[2] = 0"}, {"check": "weierstrass", "ok": true, "info": "W = x^3 + b2 x^2 + 8 b4 x + 16 b6 of the minimal model"}, {"check": "maximal_order", "ok": true, "info": "d_K"}, {"check": "index_form", "ok": true, "info": "disc F = d_K, so R_F = O_K"}, {"check": "same_field", "ok": true, "info": ""}, {"check": "theta", "ok": true, "info": "W(theta) = 0 in K, exactly"}, {"check": "root_number", "ok": true, "info": "w = 1"}, {"check": "bound", "ok": true, "info": "BDF (10) holds at T = 267056 (exact interval arithmetic)"}, {"check": "ns", "ok": true, "info": "degree-1 primes of norm < B: 23203"}, {"check": "torsion", "ok": true, "info": "E(Q)_tors = []"}, {"check": "rank_lower_bound", "ok": true, "info": "32 points, 2-signatures at 32 primes"}, {"check": "roots_2", "ok": true, "info": "1 roots of W in Q_2 (idealprimedec, polrootspadic)"}, {"check": "points_2", "ok": true, "info": "0 points, W(x) a nonzero square in Q_2"}, {"check": "roots_3", "ok": true, "info": "3 roots of W in Q_3 (idealprimedec, polrootspadic)"}, {"check": "points_3", "ok": true, "info": "0 points, W(x) a nonzero square in Q_3"}, {"check": "roots_7", "ok": true, "info": "1 roots of W in Q_7 (idealprimedec, polrootspadic)"}, {"check": "points_7", "ok": true, "info": "0 points, W(x) a nonzero square in Q_7"}, {"check": "roots_13", "ok": true, "info": "1 roots of W in Q_13 (idealprimedec, polrootspadic)"}, {"check": "points_13", "ok": true, "info": "0 points, W(x) a nonzero square in Q_13"}, {"check": "roots_31", "ok": true, "info": "1 roots of W in Q_31 (idealprimedec, polrootspadic)"}, {"check": "points_31", "ok": true, "info": "0 points, W(x) a nonzero square in Q_31"}, {"check": "roots_37", "ok": true, "info": "1 roots of W in Q_37 (idealprimedec, polrootspadic)"}, {"check": "points_37", "ok": true, "info": "0 points, W(x) a nonzero square in Q_37"}, {"check": "roots_59", "ok": true, "info": "3 roots of W in Q_59 (idealprimedec, polrootspadic)"}, {"check": "points_59", "ok": true, "info": "0 points, W(x) a nonzero square in Q_59"}, {"check": "roots_73", "ok": true, "info": "1 roots of W in Q_73 (idealprimedec, polrootspadic)"}, {"check": "points_73", "ok": true, "info": "0 points, W(x) a nonzero square in Q_73"}, {"check": "roots_inf", "ok": true, "info": "1 real roots of W"}, {"check": "points_inf", "ok": true, "info": "0 points, W(x) > 0"}, {"check": "relations_checked", "ok": true, "info": "436957 rows recomputed"}, {"check": "elements_in_KS2", "ok": true, "info": "the rows of every element vanish outside S"}, {"check": "ops_in_range", "ok": true, "info": ""}, {"check": "characters", "ok": true, "info": "the 0 x 0 character matrix has rank 0"}, {"check": "v_le_U", "ok": true, "info": "v = 0 <= U = 44"}, {"check": "image_2", "ok": true, "info": "not needed: no elements (v = 0)"}, {"check": "image_3", "ok": true, "info": "not needed: no elements (v = 0)"}, {"check": "image_7", "ok": true, "info": "not needed: no elements (v = 0)"}, {"check": "image_13", "ok": true, "info": "not needed: no elements (v = 0)"}, {"check": "image_31", "ok": true, "info": "not needed: no elements (v = 0)"}, {"check": "image_37", "ok": true, "info": "not needed: no elements (v = 0)"}, {"check": "image_59", "ok": true, "info": "not needed: no elements (v = 0)"}, {"check": "image_73", "ok": true, "info": "not needed: no elements (v = 0)"}, {"check": "image_inf", "ok": true, "info": "not needed: no elements (v = 0)"}, {"check": "norm_kernel", "ok": true, "info": "dim(V cap ker N) = 0 <= U - 1 - #S = 44 - 1 - 8"}, {"check": "claim_u", "ok": true, "info": "u = 1"}, {"check": "claim_n", "ok": true, "info": "n = 7"}, {"check": "claims", "ok": true, "info": "G = 24, dimV = 23179, k = 24, U = 44, v = 0, dim_sel_cap_V = 0, dim_V_cap_ker_N = 0, S_norm = 34, S_bk = 32, S = 32, w = 1"}, {"check": "hypothesis", "ok": true, "info": "hypothesis GRH for the BDF bound"}, {"check": "statement", "ok": true, "info": ""}, {"check": "bound_ge_r", "ok": true, "info": "rank <= 32, rank >= 32"}], "checker": "b8d6db86468ca9d4", "deploy": "-", "gp": "2.19.1", "date": "2026-12-28T12:19:18-0500", "seconds": 59.1, "rank_check": [{"mode": "whole", "by": "memory", "block_words": 1706, "words": 1706, "dense_mib": 1420.6, "held_mib": 198.4, "memory_mib": 2200.0, "temp_mib": 0.0, "clearings": 1706, "threaded": 1655, "threads_started": 3296, "threads_max": 3}]}
+{"verdict": "accepted", "reason": "", "witness": "icarm9197.witness.json.gz", "sha256": "19167e0a60ea6ced9c0bb3d36d17d4abb7c8f7b1367a7834ad0a9af6ded38b98", "sha256_uncompressed": "7bae3d382bfbc8656d20366d2541c241445fee8164c6e860c43160cf50f985ca", "name": "icarm9197", "curve": ["0", "0", "0", "-52119566663326320407682051455929288250682277846024978600642880367", "4566950898397782178769625819692837774828277994277229667963117393584099496905692108746957576523826"], "rank_upper_bound": 32, "rank_lower_bound": 32, "r_proved": true, "rank": 32, "G": 18, "u": null, "n": null, "w": 1, "GRH": "yes", "method": "2-descent", "torsion": [], "hypothesis": "rank E(Q) <= rank_upper_bound assuming GRH for the Dedekind zeta functions of the unramified quadratic extensions of K, the cubic field of the 2-division polynomial of E (not GRH for L(E, s), not BSD); rank E(Q) >= rank_lower_bound unconditionally when r_proved", "statement": "Assuming the GRH, we have that rank E(Q) <= 32. As E(Q) has 32 independent rational points, we therefore have rank E(Q) = 32.", "checks": [{"check": "format", "ok": true, "info": ""}, {"check": "curve", "ok": true, "info": "the curve given"}, {"check": "s_primes", "ok": true, "info": "S and s_dropped partition {2} and the bad primes, 2 in S"}, {"check": "s_columns", "ok": true, "info": "every s_column lies above S"}, {"check": "local_primes", "ok": true, "info": "no elements: local data for primes of S only"}, {"check": "bad_primes_prime", "ok": true, "info": "21 primes, isprime (APRCL)"}, {"check": "minimal_model", "ok": true, "info": ""}, {"check": "disc_factored", "ok": true, "info": "the bad primes are exactly the primes of the minimal discriminant"}, {"check": "s_dropped", "ok": true, "info": "10 dropped primes: odd, bad, c_p as claimed and odd"}, {"check": "E2_trivial", "ok": true, "info": "2-division cubic irreducible: E(Q)[2] = 0"}, {"check": "weierstrass", "ok": true, "info": "W = x^3 + b2 x^2 + 8 b4 x + 16 b6 of the minimal model"}, {"check": "maximal_order", "ok": true, "info": "d_K"}, {"check": "index_form", "ok": true, "info": "disc F = d_K, so R_F = O_K"}, {"check": "same_field", "ok": true, "info": ""}, {"check": "theta", "ok": true, "info": "W(theta) = 0 in K, exactly"}, {"check": "root_number", "ok": true, "info": "w = 1"}, {"check": "bound", "ok": true, "info": "BDF (10) holds at T = 189328 (exact interval arithmetic)"}, {"check": "ns", "ok": true, "info": "degree-1 primes of norm < B: 17174"}, {"check": "torsion", "ok": true, "info": "E(Q)_tors = []"}, {"check": "rank_lower_bound", "ok": true, "info": "32 points, 2-signatures at 32 primes"}, {"check": "roots_2", "ok": true, "info": "3 roots of W in Q_2 (idealprimedec, polrootspadic)"}, {"check": "points_2", "ok": true, "info": "0 points, W(x) a nonzero square in Q_2"}, {"check": "roots_3", "ok": true, "info": "3 roots of W in Q_3 (idealprimedec, polrootspadic)"}, {"check": "points_3", "ok": true, "info": "0 points, W(x) a nonzero square in Q_3"}, {"check": "roots_13", "ok": true, "info": "3 roots of W in Q_13 (idealprimedec, polrootspadic)"}, {"check": "points_13", "ok": true, "info": "0 points, W(x) a nonzero square in Q_13"}, {"check": "roots_37", "ok": true, "info": "1 roots of W in Q_37 (idealprimedec, polrootspadic)"}, {"check": "points_37", "ok": true, "info": "0 points, W(x) a nonzero square in Q_37"}, {"check": "roots_41", "ok": true, "info": "1 roots of W in Q_41 (idealprimedec, polrootspadic)"}, {"check": "points_41", "ok": true, "info": "0 points, W(x) a nonzero square in Q_41"}, {"check": "roots_61", "ok": true, "info": "1 roots of W in Q_61 (idealprimedec, polrootspadic)"}, {"check": "points_61", "ok": true, "info": "0 points, W(x) a nonzero square in Q_61"}, {"check": "roots_73", "ok": true, "info": "3 roots of W in Q_73 (idealprimedec, polrootspadic)"}, {"check": "points_73", "ok": true, "info": "0 points, W(x) a nonzero square in Q_73"}, {"check": "roots_83", "ok": true, "info": "1 roots of W in Q_83 (idealprimedec, polrootspadic)"}, {"check": "points_83", "ok": true, "info": "0 points, W(x) a nonzero square in Q_83"}, {"check": "roots_181", "ok": true, "info": "1 roots of W in Q_181 (idealprimedec, polrootspadic)"}, {"check": "points_181", "ok": true, "info": "0 points, W(x) a nonzero square in Q_181"}, {"check": "roots_199", "ok": true, "info": "3 roots of W in Q_199 (idealprimedec, polrootspadic)"}, {"check": "points_199", "ok": true, "info": "0 points, W(x) a nonzero square in Q_199"}, {"check": "roots_347", "ok": true, "info": "1 roots of W in Q_347 (idealprimedec, polrootspadic)"}, {"check": "points_347", "ok": true, "info": "0 points, W(x) a nonzero square in Q_347"}, {"check": "roots_inf", "ok": true, "info": "3 real roots of W"}, {"check": "points_inf", "ok": true, "info": "0 points, W(x) > 0"}, {"check": "relations_checked", "ok": true, "info": "185280 rows recomputed"}, {"check": "elements_in_KS2", "ok": true, "info": "the rows of every element vanish outside S"}, {"check": "ops_in_range", "ok": true, "info": ""}, {"check": "characters", "ok": true, "info": "the 0 x 0 character matrix has rank 0"}, {"check": "v_le_U", "ok": true, "info": "v = 0 <= U = 48"}, {"check": "image_2", "ok": true, "info": "not needed: no elements (v = 0)"}, {"check": "image_3", "ok": true, "info": "not needed: no elements (v = 0)"}, {"check": "image_13", "ok": true, "info": "not needed: no elements (v = 0)"}, {"check": "image_37", "ok": true, "info": "not needed: no elements (v = 0)"}, {"check": "image_41", "ok": true, "info": "not needed: no elements (v = 0)"}, {"check": "image_61", "ok": true, "info": "not needed: no elements (v = 0)"}, {"check": "image_73", "ok": true, "info": "not needed: no elements (v = 0)"}, {"check": "image_83", "ok": true, "info": "not needed: no elements (v = 0)"}, {"check": "image_181", "ok": true, "info": "not needed: no elements (v = 0)"}, {"check": "image_199", "ok": true, "info": "not needed: no elements (v = 0)"}, {"check": "image_347", "ok": true, "info": "not needed: no elements (v = 0)"}, {"check": "image_inf", "ok": true, "info": "not needed: no elements (v = 0)"}, {"check": "norm_kernel", "ok": true, "info": "dim(V cap ker N) = 0 <= U - 1 - #S = 48 - 1 - 11"}, {"check": "claim_u", "ok": true, "info": "u = 2"}, {"check": "claim_n", "ok": true, "info": "n = 13"}, {"check": "claims", "ok": true, "info": "G = 18, dimV = 17156, k = 18, U = 48, v = 0, dim_sel_cap_V = 0, dim_V_cap_ker_N = 0, S_norm = 36, S_bk = 32, S = 32, w = 1"}, {"check": "hypothesis", "ok": true, "info": "hypothesis GRH for the BDF bound"}, {"check": "statement", "ok": true, "info": ""}, {"check": "bound_ge_r", "ok": true, "info": "rank <= 32, rank >= 32"}], "checker": "b8d6db86468ca9d4", "deploy": "-", "gp": "2.19.1", "date": "2026-12-28T12:20:17-0500", "seconds": 10.5, "rank_check": [{"mode": "whole", "by": "memory", "block_words": 711, "words": 711, "dense_mib": 246.7, "held_mib": 61.8, "memory_mib": 2200.0, "temp_mib": 0.0, "clearings": 711, "threaded": 660, "threads_started": 660, "threads_max": 2}]}
+120 rank and complement comparisons passed
+9196 maximal cubic form of discriminant -56317143129995394735845708753739841098438961723677364950637979364562916976215732980421758858788060159413744071415137334747530896788139181382661659976200
+degree-one primes below 267056 23203
+checking 436957 relations
+labels 436956 ops 2155573 selected 109141
+support 130000 retained labels 11885 omitted labels 118 prime sum > 357 log|D| < 350
+matrix 109139 labels (85936 large), 109141 equations
+rank 109115 large-column rank 85936 upper bound on cubic 2-rank 24
+9197 maximal cubic form of discriminant 150154487072287377246844499968428447861612767299339100966567411284305424245931793586429101123821393981841029216926848162085569083141784905
+degree-one primes below 189328 17174
+checking 185280 relations
+labels 185321 ops 701151 selected 45480
+support 100000 retained labels 9594 omitted labels 98 prime sum > 324 log|D| < 316
+matrix 45498 labels (28324 large), 45480 equations
+rank 45480 large-column rank 28324 upper bound on cubic 2-rank 18
+PARI verified the 11 tail primes
+9196 squarefree tail certified, 5 primes
+PARI finite root numbers [-1, 1, -1, -1, -1, -1, -1, -1, -1, 1, -1, 1, -1, 1, -1, -1, -1, -1, -1] global +1
+
+9196: nonsingular, irreducible mod 61, 32 points
+exceptional divisors from gcd: [2, 3, 5, 7, 11, 13, 17, 23, 31, 37, 47, 59, 67, 73]
+place    2 ram rank 1 full detected 2 local dim 2
+  forced to split: [(3, 3)]
+place    3 ram rank 1 full detected 2 local dim 2
+place    5 no roots modulo 125 local dim 0
+  forced to split: [(7, 7)]
+place    7 ram rank 1 full detected 1 local dim 1
+place   11 ram rank 0 full detected 0 local dim 1
+  forced to split: [(13, 13)]
+place   13 ram rank 1 full detected 1 local dim 1
+place   17 ram rank 0 full detected 0 local dim 1
+place   23 ram rank 0 full detected 0 local dim 1
+  forced to split: [(31, 31)]
+place   31 ram rank 1 full detected 1 local dim 1
+  forced to split: [(37, 37)]
+place   37 ram rank 1 full detected 1 local dim 1
+place   47 ram rank 0 full detected 0 local dim 1
+  forced to split: [(59, 59)]
+place   59 ram rank 1 full detected 2 local dim 2
+place   67 ram rank 0 full detected 0 local dim 1
+  forced to split: [(73, 73)]
+place   73 ram rank 1 full detected 1 local dim 1
+valuation rank 7
+ramification rank 8 everywhere unramified 24
+kernel masks fc000001 4d000002 8d200004 40000008 88000010 3c200020 21000040 0d200080 d8200100 7c200200 d9000400 b1200800 fc001000 9c202000 1c004000 f4008000 25210000 58020000 b0240000 41280000 25100000 c9400000 ad800000 f2000000
+full including small bad places 11
+independent on full kernel via [(41, 12), (43, 4), (53, 38), (71, 34), (71, 66), (83, 38), (103, 75), (107, 30), (107, 35), (127, 0), (139, 37), (139, 110), (149, 140), (157, 40), (157, 50), (163, 9), (173, 82), (191, 72), (193, 94), (193, 132), (197, 83), (211, 116), (223, 102), (227, 153)]
+9197 squarefree tail certified, 6 primes
+PARI finite root numbers [-1, -1, -1, 1, -1, -1, 1, -1, -1, -1, 1, -1, -1, -1, -1, 1, 1, 1, 1, -1, 1] global +1
+
+9197: nonsingular, irreducible mod 31, 32 points
+exceptional divisors from gcd: [2, 3, 5, 7, 13, 17, 37, 41, 59, 61, 73, 83, 181, 199, 347]
+place real ram rank 1 full detected 1 local dim 1
+  forced to split: [(2, 2)]
+place    2 ram rank 2 full detected 3 local dim 3
+  forced to split: [(3, 0), (3, 1), (3, 2)]
+place    3 ram rank 2 full detected 2 local dim 2
+place    5 ram rank 0 full detected 0 local dim 1
+place    7 no roots modulo 343 local dim 0
+  forced to split: [(13, 13)]
+place   13 ram rank 1 full detected 2 local dim 2
+place   17 no roots modulo 4913 local dim 0
+  forced to split: [(37, 37)]
+place   37 ram rank 1 full detected 1 local dim 1
+  forced to split: [(41, 41)]
+place   41 ram rank 1 full detected 1 local dim 1
+place   59 ram rank 0 full detected 0 local dim 1
+  forced to split: [(61, 61)]
+place   61 ram rank 1 full detected 1 local dim 1
+  forced to split: [(73, 73)]
+place   73 ram rank 1 full detected 2 local dim 2
+  forced to split: [(83, 83)]
+place   83 ram rank 1 full detected 1 local dim 1
+  forced to split: [(181, 181)]
+place  181 ram rank 1 full detected 1 local dim 1
+  forced to split: [(199, 199)]
+place  199 ram rank 1 full detected 2 local dim 2
+  forced to split: [(347, 347)]
+place  347 ram rank 1 full detected 1 local dim 1
+valuation rank 12
+ramification rank 14 everywhere unramified 18
+kernel masks 20f04001 82104002 cf580004 97a80008 e4c00010 b3780020 f5300040 c2e80080 15580100 0f800200 17284400 96a80800 75181000 11282000 c9808000 c1690000 69e20000 55dc0000
+full including small bad places 18
+independent on full kernel via [(29, 8), (47, 14), (53, 33), (79, 51), (103, 45), (103, 65), (131, 15), (131, 31), (149, 116), (157, 81), (163, 59), (167, 65), (167, 77), (173, 46), (179, 37), (193, 138), (197, 68), (211, 131)]
+9196 characters 24 virtual units 25 rank 23 4-rank if g sharp 1
+virtual-unit masks 84000001 35000002 f5200004 40000008 f0000010 44200020 21000040 75200080 a0200100 04200200 a1000400 b1200800 84001000 e4202000 64004000 f4008000 25210000 20020000 b0240000 41280000 25100000 b1400000 d5800000 f2000000 78000000
+Artin columns fd374f f6107b 9dbd89 496c9d f9676a abafca f5a486 b6e4f7 a538f9 f66df4 e69876 ad4372 b0b73c b7f800 2dfce6 4dcb25 a11047 187814 75f25e 305be6 da1535 851203 58f053 e5e573 653c2e
+on unramified masks 980b61 932c55 f881a7 496c9d 9c5b44 ce93e4 f5a486 d3d8d9 c004d7 9351da 83a458 ad4372 d58b12 d2c42e 48c0c8 4dcb25 a11047 7d443a 75f25e 305be6 da1535 e02e2d 3dcc7d e5e573
+quadratic characters vanishing on Cl[2] if sharp f7f7c9
+9197 characters 18 virtual units 20 rank 17 4-rank if g sharp 1
+virtual-unit masks be600001 1c800002 20700004 78800008 e4c00010 5c500020 f5300040 2dc00080 fa700100 0f800200 66900400 79800800 9a301000 fe002000 9e904000 c9808000 2e410000 69e20000 baf40000 ef280000
+Artin columns 01a3be 014169 00257e 019bd4 02247c 006099 00548d 0059e2 015920 03afb8 03f71b 012401 02827d 02da73 01e5eb 01268d 02a2d2 01c764 029673 02ab3b
+on unramified masks 004655 00a482 028e45 0330ef 02247c 02cba2 00548d 02f2d9 03f21b 03afb8 00b9cb 038f3a 002946 007148 01268d 0009e9 01c764 003d48
+quadratic characters vanishing on Cl[2] if sharp 039d5c
+9196 maximal cubic form of discriminant -56317143129995394735845708753739841098438961723677364950637979364562916976215732980421758858788060159413744071415137334747530896788139181382661659976200
+9196 432338 principal ideals checked
+power 4 odd exponents after division 258232 character -1
+power 4 odd exponents after division 257907 character -1
+signatures [3, 1]
+cyclic factor of exact order 4 given the stated 2-rank
+9197 maximal cubic form of discriminant 150154487072287377246844499968428447861612767299339100966567411284305424245931793586429101123821393981841029216926848162085569083141784905
+9197 206024 principal ideals checked
+power 8 odd exponents after division 124417 character -1
+power 8 odd exponents after division 124684 character -1
+power 8 odd exponents after division 124548 character -1
+signatures [1, 2, 6]
+cyclic factor of exact order 8 given the stated 2-rank
+9196 mask 0x1bd7f7c9 116 matching prime-ideal characters
+9196 test 8388833 528196 products [5758096, 8319742] bitmask 3
+9196 test 8388841 3214513 products [8344025, 726924] bitmask 1
+9197 mask 0x55975d5c 130 matching prime-ideal characters
+9197 test 8388617 3358532 products [6013970, 1624699, 4481762] bitmask 1
+9197 test 8388697 8037930 products [654182, 7124659, 1176055] bitmask 2
+9197 test 8388833 1306277 products [1721935, 3736587, 4414151] bitmask 6
+curve 9196 mask 0x1bd7f7c9 labels 209
+9196 all exceptional labels agree
+rows 432338 power 4 odd valuations [258232, 257907] characters [-1, -1]
+residues [[5758096, 8319742], [8344025, 726924]] signatures [3, 1]
+curve 9197 mask 0x55975d5c labels 199
+9197 all exceptional labels agree
+rows 206024 power 8 odd valuations [124417, 124684, 124548] characters [-1, -1, -1]
+residues [[6013970, 1624699, 4481762], [654182, 7124659, 1176055], [1721935, 3736587, 4414151]] signatures [1, 2, 6]
+negative embedding masks [7, 0, 1] unit sign span if sharp [0, 1, 6, 7]
+Passed full checks.

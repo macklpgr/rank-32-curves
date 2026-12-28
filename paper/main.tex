@@ -1,0 +1,323 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=26mm,bottom=27mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[OT2,T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,microtype,fancyhdr,xcolor,booktabs}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{coal}{HTML}{242424}
+\definecolor{slate}{HTML}{494949}
+\hypersetup{pdftitle={Two elliptic curves of rank exactly 32},
+pdfauthor={Mack Grenfell},
+pdfsubject={The Mordell-Weil ranks of ICARM 9196 and 9197},
+linkcolor=coal,citecolor=coal,urlcolor=coal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Two elliptic curves of rank exactly 32}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex plus -1ex minus -.2ex}
+{1.35ex plus .2ex}{\normalfont\large\bfseries\color{coal}}}
+\makeatother
+\newtheoremstyle{paper}{7pt}{7pt}{\itshape}{}{\color{coal}\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem*{hypz}{Hypothesis Z$(K)$}
+\theoremstyle{definition}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Sha}{\text{\fontencoding{OT2}\fontfamily{wncyr}\selectfont SH}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=9000\clubpenalty=9000\raggedbottom
+\linespread{1.035}
+\begin{document}
+\thispagestyle{first}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{23}{27}\selectfont\bfseries Two elliptic curves of rank exactly 32\par}
+\vspace{8pt}
+{\large Mack Grenfell\hfill{\normalsize 28 December 2026}\par}
+\endgroup\vspace{11pt}
+\noindent
+\begingroup\small\textbf{Abstract.}
+The 32 independent rational points on each of the elliptic curves ICARM~9196 and ICARM~9197 of the ICARM elliptic curve rank database were found by FNacc, who submitted them on 27 December 2026. We prove that both curves have Mordell--Weil rank exactly~32. Our contribution is the upper bound and its verification. For each curve the 2-Selmer group has dimension~32, the 2-primary part of the Tate--Shafarevich group is trivial, and the 32 points generate a subgroup of odd index. The proof is a 2-descent over the cubic field $K$ of the 2-torsion. Explicit local computations bound the 2-Selmer dimension by $g+8$ and $g+14$, where $g$ is the 2-rank of the class group of $K$, and class group certificates, checked by Jain's program \code{rankbound} and by a second, independent program, give $g\le24$ and $g\le18$. These class group bounds use the Riemann hypothesis for the Dedekind zeta functions of the unramified quadratic extensions of~$K$. That hypothesis is a case of the extended Riemann hypothesis for all number fields, whose Lean proof by OpenAI has been checked by Sutherland. The same computations determine the 2-primary parts of the class groups of the two cubic fields, $C_2^{23}\times C_4$ and $C_2^{17}\times C_8$, and of the narrow class groups, $C_2^{23}\times C_4$ and $C_2^{18}\times C_8$. The subgroups $C_2^{23}\times C_4$ and $C_2^{17}\times C_8$ of the class groups are found without any zeta hypothesis. Nine other curves were already known to have rank~32, so these two curves do not raise the rank record.\par\endgroup
+
+\section{Results}
+
+The ICARM elliptic curve rank database \cite{ICARM} lists elliptic curves over $\Q$ with many known independent rational points. On 27 December 2026 the user FNacc submitted two curves, numbers 9196 and 9197, each with 32 rational points. The points, and the lower bound $\operatorname{rank}\ge32$ that they give, are FNacc's. This note proves the matching upper bound, checks it by two independent programs, and records what else the computation gives.
+
+Let $E_1=$ ICARM 9196 and $E_2=$ ICARM 9197. Their global minimal models are
+\begin{align*}
+E_1:\ & y^2+xy+y=x^3+x^2+a_4x+a_6,\\
+&a_4=-1665502704842954903813952010967659097755633814825165304153723234763,\\
+&a_6=9031595417582210883216696841179935885322856715490250094\backslash\\
+&\phantom{a_6={}}65470930052535350715681260655555617969250681,\\[3pt]
+E_2:\ & y^2=x^3+a_4'x+a_6',\\
+&a_4'=-52119566663326320407682051455929288250682277846024978600642880367,\\
+&a_6'=4566950898397782178769625819692837774828277994277229667\backslash\\
+&\phantom{a_6'={}}963117393584099496905692108746957576523826,
+\end{align*}
+where a backslash continues a number on the next line. Both have trivial torsion. The 32 points on each curve are in the files \code{check/9196.json} and \code{check/9197.json} of the repository \cite{Repo}, copied byte for byte from the database (SHA-256 digests in \code{check/SHA256SUMS}).
+
+\begin{thm}\label{main}
+For $E=E_1$ and $E=E_2$:
+\begin{enumerate}
+\item[\textup{(a)}] $E(\Q)\cong\Z^{32}$;
+\item[\textup{(b)}] $\dim_{\F_2}\Sel_2(E/\Q)=32$ and $\Sha(E/\Q)[2^\infty]=0$;
+\item[\textup{(c)}] the 32 submitted points generate a subgroup of $E(\Q)$ of finite odd index.
+\end{enumerate}
+\end{thm}
+
+Let $K_i$ be the cubic field generated by the $x$-coordinate of a point of order two on $E_i$. Write $C_n$ for the cyclic group of order $n$, $\Cl(K)$ for the ideal class group, $\Cl^+(K)$ for the narrow class group, and $A_2$ for the Sylow 2-subgroup of a finite abelian group~$A$.
+
+\begin{thm}\label{class}
+$\Cl(K_1)_2\cong\Cl^+(K_1)_2\cong C_2^{23}\times C_4$, $\Cl(K_2)_2\cong C_2^{17}\times C_8$ and $\Cl^+(K_2)_2\cong C_2^{18}\times C_8$.
+\end{thm}
+
+\paragraph{What the proofs depend on.} The lower bound $\operatorname{rank}E(\Q)\ge32$ is unconditional and elementary (Section~\ref{lower}). The upper bound has three parts: a local computation (Section~\ref{descent}), a set of principal ideal relations in $K$ (Section~\ref{classbound}), and the following analytic statement, used only to show that a given finite set of prime ideals generates $\Cl(K)/2\Cl(K)$.
+
+\begin{hypz}
+Let $M/K$ be a quadratic extension unramified at all places of $K$, finite and infinite. Every zero $\rho$ of the Dedekind zeta function $\zeta_M$ with $0<\operatorname{Re}\rho<1$ has $\operatorname{Re}\rho=\tfrac12$.
+\end{hypz}
+
+The fields $M$ are sextic. For $K_1$, which has one real place, they have signature $(2,2)$; for $K_2$, which is totally real, they are totally real. Hypothesis Z$(K)$ is a special case of the extended Riemann hypothesis. OpenAI has announced a Lean proof of the extended Riemann hypothesis \cite{OpenAI}, and Sutherland has checked it independently \cite{Sutherland}; Section~\ref{zeta} says exactly what that check covers. In particular the formal statement quantifies over every number field, so it covers the mixed signature $(2,2)$ needed for $K_1$ and not only totally real fields. We use that theorem as published by these checks, and we have not rebuilt the formal proof ourselves. A reader who prefers not to rely on it should read Theorems~\ref{main} and~\ref{class} as conditional on Z$(K_1)$ and Z$(K_2)$. The following holds with no analytic input at all.
+
+\begin{thm}\label{uncond}
+Let $g_i=\dim_{\F_2}\Cl(K_i)[2]$. Then $\operatorname{rank}E_i(\Q)\ge32$, the submitted points are independent, and
+\begin{align*}
+32&\le\operatorname{rank}E_1(\Q)+\dim\Sha(E_1/\Q)[2]\le g_1+8,\\
+32&\le\operatorname{rank}E_2(\Q)+\dim\Sha(E_2/\Q)[2]\le g_2+14 .
+\end{align*}
+In particular $g_1\ge24$ and $g_2\ge18$. Moreover $\Cl(K_1)$ contains a subgroup $C_2^{23}\times C_4$ and $\Cl(K_2)$ contains $C_2^{17}\times C_8$, so $2^{25}$ divides the class number of $K_1$ and $2^{20}$ that of~$K_2$.
+\end{thm}
+
+Neither BSD, nor the parity conjecture, nor finiteness of $\Sha$ is used anywhere.
+
+\paragraph{Context and earlier work.} The method is the one Klagsbrun, Sherman and Weigandt used to show that Elkies' curve of rank at least 28 \cite{Elkies} has rank exactly 28 under GRH \cite{KSW}: a 2-descent over the cubic field, in which the class group term is bounded using the Belabas--Diaz y Diaz--Friedman criterion \cite{BDF}. Jain's program \code{rankbound} \cite{Jain} automates this with independently checkable witnesses, and Jain used it to determine the ranks of the curves in the ICARM database submitted before 8 December 2026, including nine curves of rank exactly 32 (ICARM 4239, 6534, 6782, 8329, 8351, 8623, 8647, 8661, 8699), all under GRH \cite[\code{witnesses.tsv}]{Jain}. Dujella keeps the history of rank records \cite{Dujella}; it includes the curve of rank at least 29 of Elkies and Klagsbrun \cite{EK}. On 28 December 2026 the database listed eleven curves with 32 known independent points and none with more; 9196 and 9197 are two of them. So Theorem~\ref{main} does not raise the largest known rank. It adds two curves to those whose rank 32 is determined. The class group upper bounds for $K_1,K_2$ were computed with Jain's solver and checked with Jain's checker. The local bound of Section~\ref{descent} is a slightly sharper form, at the prime 2 for $E_2$, of the Brumer--Kramer bound \cite{BK} used by \code{rankbound}; it gives the bound for $E_2$ without a parity argument.
+
+\section{The curves and their cubic fields}\label{curves}
+
+For $E_1$ put $X=4x$ and $Y=4(2y+x+1)$, and for $E_2$ put $X=x$, $Y=y$. In both cases $Y^2=F(X)$ with $F$ monic in $\Z[X]$:
+\begin{align*}
+F_1(X)&=X^3+5X^2+C_1X+D_1,\qquad C_1=8b_4,\ D_1=16b_6,\ b_4=1+2a_4,\ b_6=1+4a_6,\\
+F_2(X)&=X^3+a_4'X+a_6'.
+\end{align*}
+$F_1$ has no root modulo 61 and $F_2$ none modulo 31, so both are irreducible over $\Q$ and $E_i(\Q)[2]=0$. Let $\theta_i$ be a root of $F_i$ and $K_i=\Q(\theta_i)$. Since $\operatorname{disc}E_1<0<\operatorname{disc}E_2$, $K_1$ has signature $(1,1)$ and $K_2$ signature $(3,0)$. Their discriminants are
+\begin{align*}
+d_{K_1}&=-5631714312999539473584570875373984109843896172367736\backslash\\
+&\phantom{={}-}4950637979364562916976215732980421758858788060159413\backslash\\
+&\phantom{={}-}744071415137334747530896788139181382661659976200,\\
+d_{K_2}&=1501544870722873772468444999684284478616127672993391\backslash\\
+&\phantom{={}}0096656741128430542424593179358642910112382139398184\backslash\\
+&\phantom{={}}1029216926848162085569083141784905,
+\end{align*}
+with $\log|d_{K_1}|<349.42$ and $\log d_{K_2}<315.87$. The primes dividing $\operatorname{disc}F_i$ are exactly the primes of bad reduction of~$E_i$. Every one of them below 350 is listed in Table~\ref{tab:local} with its decomposition in $K_i$; every one above 350 divides $\operatorname{disc}F_i$ exactly once and is ramified, $p\mathcal O_K=\mathfrak p_1\mathfrak p_2^2$. For $E_1$ these are 15823, 16417, 213955050403 and primes of 47 and 77 digits; for $E_2$ they are 863, 31513, 896101, 27694591, 380000844110876137 and a prime of 93 digits. The primality of all of them is proved by PARI/GP's \code{isprime} (APRCL) in the checks below.
+
+\section{The lower bound}\label{lower}
+
+Let $p$ be an odd prime not dividing $\operatorname{disc}F$ and let $r\in\F_p$ be a root of $F$. Then $\mathfrak p=(p,\theta-r)$ is a prime of $K$ of degree one. The 2-descent map $\delta:E(\Q)\to K^\times/K^{\times2}$, sending $P\ne O$ to $X(P)-\theta$ \cite[\S15]{Cassels}, \cite{SS}, is a homomorphism. Since $p\nmid\operatorname{disc}F$, every class in its image has even valuation at~$\mathfrak p$ (Lemma~\ref{local}(ii) below), so its residue character at $\mathfrak p$ is defined, and composing gives a homomorphism $\chi_{p,r}:E(\Q)\to\{\pm1\}$. If $X(P)$ is $p$-integral and $X(P)\not\equiv r\pmod p$, then $X(P)-\theta$ is a unit at $\mathfrak p$ and $\chi_{p,r}(P)$ is the Legendre symbol $\bigl(\frac{X(P)-r}{p}\bigr)$.
+
+The program \code{check.py} verifies that the 32 submitted points lie on the curve, and evaluates these Legendre symbols for primes $p<5000$ and all roots $r$, using only pairs where every point has $X(P)$ $p$-integral and different from $r$ modulo~$p$. For each curve it finds 32 pairs $(p,r)$ for which the $32\times32$ matrix of values has full rank over $\F_2$. Hence the images of the points in $E(\Q)/2E(\Q)$ are independent. As $E(\Q)[2]=0$, a relation $\sum n_iP_i=T$ with $T$ torsion can be multiplied by the odd order of $T$ and then divided by 2 until some coefficient is odd, so the points are independent in $E(\Q)$. This proves $\operatorname{rank}E_i(\Q)\ge32$, as FNacc's submission asserts.
+
+\section{The descent and the local bound}\label{descent}
+
+Write $H=\ker\bigl(N_{K/\Q}:K^\times/K^{\times2}\to\Q^\times/\Q^{\times2}\bigr)$. The map $\delta$ induces an injection $E(\Q)/2E(\Q)\hookrightarrow H$, and the 2-Selmer group $\Sel_2(E/\Q)\subset H$ consists of the classes whose image in $K_v^\times/K_v^{\times2}$ lies in $\delta_v(E(\Q_v))$ for every place $v$ of $\Q$, where $K_v=K\otimes\Q_v$ \cite{SS}. There is an exact sequence
+\begin{equation}\label{kummer}
+0\to E(\Q)/2E(\Q)\to\Sel_2(E/\Q)\to\Sha(E/\Q)[2]\to0,
+\end{equation}
+and $\dim E(\Q)/2E(\Q)=\operatorname{rank}E(\Q)$ because $E(\Q)[2]=0$. Since $\delta_v(E(\Q_v))$ is a group and each coset of $2E(\Q_v)$ is open, every local class is $X-\theta$ for some point $(X,Y)\in E(\Q_v)$ with $Y\neq0$.
+
+Fix a prime $p$. Write $F=\prod_jf_j$ over $\Q_p$ with $f_j$ irreducible, so $K_p=\prod_jK_{p,j}$ with $K_{p,j}=\Q_p[t]/(f_j)$, of ramification index $e_j$ and residue degree $\varphi_j$. For $z\in K_p^\times$ its \emph{parity vector} is $(v_j(z)\bmod2)_j$, where $v_j$ is the normalized valuation of $K_{p,j}$. Let $c_p$ be the dimension of the span of the parity vectors of $\delta_p(E(\Q_p))$. We use only the following upper bounds for~$c_p$.
+
+\begin{lem}\label{local}
+\textup{(i)} Always $c_p\le(\#\{j\})-1$.
+\textup{(ii)} If $p\nmid\operatorname{disc}F$ then $c_p=0$.
+\textup{(iii)} If $F\bmod p$ has one simple root and one double root, then $c_p\le1$, and $c_p=0$ if $v_p(\operatorname{disc}F)$ is odd.
+\textup{(iv)} If $F$ has no root modulo $p^3$, then $c_p=0$.
+This holds for $p=2$ as well.
+\end{lem}
+
+\begin{proof}
+Let $(X,Y)\in E(\Q_p)$, $Y\ne0$, and $z=X-\theta$, with components $X-\theta_j$. Then $N_{K_{p,j}/\Q_p}(X-\theta_j)=f_j(X)$ and $\prod_jf_j(X)=Y^2$, so
+\begin{equation}\label{norm}
+\textstyle\sum_j\varphi_j\,v_j(z)=v_p(Y^2)\equiv0\pmod 2 .
+\end{equation}
+If $v_p(X)<0$ then $v_p(X)$ is even by the equation, $\theta_j$ is integral, and $v_j(z)=e_jv_p(X)$ is even. So we may assume $X\in\Z_p$.
+
+(i) Since $\sum_je_j\varphi_j=3$ is odd, some $\varphi_j$ is odd, and \eqref{norm} is a nontrivial linear condition.
+
+(ii) Here every $K_{p,j}$ is unramified and $F\bmod p$ is separable. If $\deg f_j\ge2$ then $f_j\bmod p$ is irreducible of degree at least two, so $f_j(X)$ is a unit and $v_j(z)=0$. If $\deg f_j=1$ and $f_j(X)\not\equiv0$, again $v_j(z)=0$. At most one factor has $f_j(X)\equiv0\bmod p$, as the factors are coprime modulo $p$, so \eqref{norm} forces its valuation to be even.
+
+(iii) The simple root lifts by Hensel's lemma (for $p=2$ too, since $F'(r)$ is a unit), so $F=(X-r)q(X)$ over $\Z_p$ with $q\bmod p$ a square of a linear polynomial different from $X-r$. If $X\not\equiv r$ then $X-r$ is a unit; otherwise $q(X)\equiv q(r)\not\equiv0$ is a unit and $v_p(X-r)=v_p(Y^2)$ is even. So the coordinate at the linear factor is always even and only the quadratic algebra $\Q_p[t]/(q)$ contributes. If it is a field it has one valuation; if it splits, its two valuations have even sum by \eqref{norm}. Either way $c_p\le1$. Since $\operatorname{disc}F=q(r)^2\operatorname{disc}q$ with $q(r)$ a unit, $v_p(\operatorname{disc}q)=v_p(\operatorname{disc}F)$. If this is odd, $\Q_p(\sqrt{\operatorname{disc}q})$ is a ramified quadratic field, residue degree~1, and \eqref{norm} forces its valuation to be even, so $c_p=0$.
+
+(iv) A root of $F$ in $\Q_p$ lies in $\Z_p$, as $F$ is monic, and so gives a root modulo $p^3$. Hence $F$ is irreducible over $\Q_p$, $K_p$ is a cubic field with $\varphi\in\{1,3\}$ odd, and \eqref{norm} forces $v(z)$ to be even.
+\end{proof}
+
+\begin{prop}\label{selbound}
+$\dim\Sel_2(E/\Q)\le\dim\Cl(K)[2]+(r_1+r_2-1)+\sum_pc_p$, where $(r_1,r_2)$ is the signature of $K$.
+\end{prop}
+
+\begin{proof}
+Map $\Sel_2$ to $\bigoplus_p\F_2^{\{j\}}$ by parity vectors at all primes. The image has dimension at most $\sum_pc_p$, a finite sum by Lemma~\ref{local}(ii). An element $z$ of the kernel has $(z)=\mathfrak a^2$ for a fractional ideal $\mathfrak a$, and $z\mapsto[\mathfrak a]\in\Cl(K)[2]$ is well defined on square classes and a homomorphism. If $[\mathfrak a]$ is trivial, $\mathfrak a=(\alpha)$ and $z=u\alpha^2$ with $u\in\mathcal O_K^\times$ of square norm. The units modulo squares form a space of dimension $r_1+r_2$ (the only roots of unity are $\pm1$), and $N(-1)=-1$, so those of square norm have dimension $r_1+r_2-1$.
+\end{proof}
+
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}rrlr@{\qquad}rrlr@{}}
+\toprule
+\multicolumn{4}{c}{$E_1$ (9196)} & \multicolumn{4}{c}{$E_2$ (9197)}\\
+$p$ & $v_p(\operatorname{disc}F)$ & $p\mathcal O_K$ & $c_p\le$ & $p$ & $v_p(\operatorname{disc}F)$ & $p\mathcal O_K$ & $c_p\le$\\
+\midrule
+2 & 21 & $\mathfrak p_1\mathfrak p_2^2$ & 0 & 2 & 4 & $\mathfrak p_1\mathfrak p_2\mathfrak p_3$ & 1\\
+3 & 2 & $\mathfrak p_1\mathfrak p_2\mathfrak p_3$ & 1 & 3 & 6 & $\mathfrak p_1\mathfrak p_2\mathfrak p_3$ & 2\\
+5 & 4 & $\mathfrak p^3$ & 0 & 5 & 7 & $\mathfrak p_1\mathfrak p_2^2$ & 0\\
+7 & 10 & $\mathfrak p_1\mathfrak P$ & 1 & 7 & 4 & $\mathfrak p^3$ & 0\\
+11 & 5 & $\mathfrak p_1\mathfrak p_2^2$ & 0 & 13 & 4 & $\mathfrak p_1\mathfrak p_2\mathfrak p_3$ & 1\\
+13 & 4 & $\mathfrak p_1\mathfrak P$ & 1 & 17 & 4 & $\mathfrak p^3$ & 0\\
+17, 23, 47, 67 & 3 & $\mathfrak p_1\mathfrak p_2^2$ & 0 & 37, 61, 83, 181, 347 & 2 & $\mathfrak p_1\mathfrak P$ & 1\\
+31, 37, 73 & 2 & $\mathfrak p_1\mathfrak P$ & 1 & 41 & 4 & $\mathfrak p_1\mathfrak P$ & 1\\
+59 & 2 & $\mathfrak p_1\mathfrak p_2\mathfrak p_3$ & 1 & 59 & 3 & $\mathfrak p_1\mathfrak p_2^2$ & 0\\
+ & & & & 73, 199 & 2 & $\mathfrak p_1\mathfrak p_2\mathfrak p_3$ & 1\\
+\midrule
+\multicolumn{3}{@{}l}{$\sum c_p$, then $+\,r_1+r_2-1$} & $7+1$ & \multicolumn{3}{l}{} & $12+2$\\
+\bottomrule
+\end{tabular}
+\caption{Primes $p<350$ dividing $\operatorname{disc}F$. Here $\mathfrak P$ has residue degree 2 and all other primes residue degree 1. The bound on $c_p$ is from Lemma~\ref{local}: case (iii) when $p\mathcal O_K$ has an unramified quadratic part or splits with $v_p(\operatorname{disc} F)$ even, case (iii) with odd valuation when it is $\mathfrak p_1\mathfrak p_2^2$, case (iv) for $\mathfrak p^3$, and case (i) for 3 on $E_2$.}\label{tab:local}
+\end{table}
+
+The program \code{local\_caps.py} proves the bounds of Table~\ref{tab:local}. For each prime $p$ of bad reduction it checks primality, computes $j=v_p(\operatorname{disc}F)$ by exact division and confirms that the bad primes exhaust $\operatorname{disc}F$. For $p\ge350$ it checks $j=1$; then $F\bmod p$ has no triple root (after translating a triple root to 0 every term of the discriminant is divisible by $p^2$), so it has one simple and one double root and $c_p=0$ by (iii). For $p<350$ it finds the simple roots of $F\bmod p$: with exactly one, it applies (iii); with none and $p\le17$ it tests for roots modulo $p^3$ and applies (iv); otherwise it uses (i). For $E_2$ at $p=2$, $F_2\equiv X(X+1)^2\pmod2$. The decompositions in the table were computed separately with PARI/GP (\code{idealprimedec}) and are consistent with every case. Summing:
+
+\begin{cor}\label{cor:sel}
+$\dim\Sel_2(E_1/\Q)\le g_1+8$ and $\dim\Sel_2(E_2/\Q)\le g_2+14$.
+\end{cor}
+
+\begin{rem}
+A finer computation, the program \code{certificates/unramified.py}, which uses the points themselves, shows that equality holds in both bounds, unconditionally. We do not need this.
+\end{rem}
+
+\section{The class group bound}\label{classbound}
+
+\subsection{Generators modulo squares}\label{zeta}
+Let $T>1$. Belabas, Diaz y Diaz and Friedman \cite{BDF} give an inequality, their (10), between $T$, the signature and $\log|d_K|$, which implies under GRH that the prime ideals of norm less than $T$ generate $\Cl(K)$. Klagsbrun, Sherman and Weigandt \cite[Remark~4.1]{KSW} observe that to generate $\Cl(K)/2\Cl(K)$ only the quadratic characters of $\Cl(K)$ matter. If the primes of norm below $T$ did not generate $\Cl(K)/2\Cl(K)$, a nontrivial character $\chi:\Cl(K)\to\{\pm1\}$ would vanish on them; it corresponds to an extension $M/K$ as in Hypothesis Z$(K)$, with $\zeta_M=\zeta_K\,L(s,\chi)$ and $L(s,\chi)$ entire. A zero of $L(s,\chi)$ in the critical strip is a zero of $\zeta_M$, so Z$(K)$ places it on the critical line. The explicit formula for $L(s,\chi)$ with a suitable test function then contradicts the inequality. A prime of degree two over $p$ is congruent modulo principal ideals to the inverse of the degree-one prime over $p$, and an inert prime is principal, so degree-one primes of norm below $T$ suffice.
+
+The first check, Jain's checker \cite{Jain}, verifies inequality (10) of \cite{BDF} in exact interval arithmetic with $T=267{,}056$ for $K_1$ and $T=189{,}328$ for $K_2$. The second check (\code{upper/audit.py}, \code{upper/weights.py}) uses a different test function, the normalized autocorrelation of $\cosh(t/2)\mathbf 1_{[-L/2,L/2]}$, $L=\log T$, in the Weil--Poitou explicit formula as specialized in \cite[\S2]{GM}, with $T=130{,}000$ and $T=100{,}000$ and with about one percent of the primes deliberately left out (for those it uses the worst case $\chi=-1$). Its prime sums exceed 357 and 324, while $\log|d_K|$ is below 350 and 316. Both need only Z$(K)$.
+
+\paragraph{The status of Z$(K)$.} Sutherland's report \cite{Sutherland}, read on 28 December 2026, verifies the Lean solution of OpenAI \cite{OpenAI} at commit \code{0a7d702ba75d} of the repository \code{openai/math}, with Lean v4.34.1 and Mathlib \code{d13f23b7}. The checks were run on 12 December 2026 and repeated on 24 December 2026 with byte-identical exports; all 16 checks pass. They include a sandboxed build, kernel replay of every module by several independent kernels, and \code{\#print axioms}, which shows only \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The theorem \code{extended\_riemann\_hypothesis} states that for \emph{every} number field $K$ and every function $Z$ that is differentiable on $\mathbb C\setminus\{1\}$ and agrees with the Dedekind zeta series of $K$ on $\operatorname{Re}s>1$, every zero of $Z$ with $0<\operatorname{Re}s<1$ has real part $\tfrac12$. By the identity theorem such a $Z$ is the continuation of $\zeta_K$, so this is exactly the Riemann hypothesis for $\zeta_K$ in the open critical strip, which contains all nontrivial zeros. There is no restriction on the signature, so the statement includes the fields $M$ of signature $(2,2)$ attached to $K_1$ as well as the totally real ones attached to~$K_2$. Hypothesis Z$(K_1)$ and Z$(K_2)$ are therefore instances of the formal theorem. The report notes that its checks concern the formal statements, not whether the accompanying papers say the same thing; for our use the formal statement itself is what is needed. We have read the statement as quoted in the report and have not rebuilt the formalization.
+
+\subsection{Relations}
+Both checks then need relations among the degree-one primes of norm below $T$. The witnesses, produced with Jain's solver, list principal ideals $(a-b\alpha)$, where $\alpha$ is a root of a primitive binary cubic form $G(a,b)$ with $\operatorname{disc}G=d_K$, so that the ring attached to $G$ is $\mathcal O_K$, together with ideals $(p)$. For coprime $a,b$ the factorization of $(a-b\alpha)$ is read off from the factorization of $G(a,b)$ into primes, each prime $p$ giving the degree-one prime at the point $(a:b)\in\mathbb P^1(\F_p)$, with a correction at the primes dividing the leading coefficient \cite[\S6.4]{Jain}. A relation is the vector of exponents modulo~2. Split the degree-one primes into the $n_s$ \emph{small} ones, of norm below $T$, and the others. If $V_0$ is the space of relations whose large part vanishes, then $V_0$ maps to zero in $\Cl(K)/2\Cl(K)$, and so, given generation by the small primes,
+\[
+g\le n_s-\dim V_0,\qquad \dim V_0=\operatorname{rank}M-\operatorname{rank}M_L,
+\]
+for any matrix $M$ of relations, $M_L$ being its columns at the large primes.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& $T$ & relations & $n_s$ & $\operatorname{rank}M$ & $\operatorname{rank}M_L$ & $g\le$\\
+\midrule
+$K_1$, Jain's checker & 267{,}056 & 436{,}957 & 23{,}203 & \multicolumn{2}{c}{$\dim V_0=23{,}179$} & 24\\
+$K_1$, second check & 267{,}056 & 109{,}141 & 23{,}203 & 109{,}115 & 85{,}936 & 24\\
+$K_2$, Jain's checker & 189{,}328 & 185{,}280 & 17{,}174 & \multicolumn{2}{c}{$\dim V_0=17{,}156$} & 18\\
+$K_2$, second check & 189{,}328 & 45{,}480 & 17{,}174 & 45{,}480 & 28{,}324 & 18\\
+\bottomrule
+\end{tabular}
+\caption{The class group bounds. Jain's checker recomputes every relation and performs the elimination recorded in the witness. The second check recomputes the selected rows from the integers $a,b$ with its own prime sieve and ideal labelling, and computes both ranks by its own block elimination over $\F_2$ (\code{upper/rank.cpp}, tested against scalar elimination by \code{upper/test\_rank.py}). The two checks share the witness data and PARI/GP.}\label{tab:class}
+\end{table}
+
+\begin{prop}\label{gbound}
+Assume Z$(K_1)$ and Z$(K_2)$. Then $g_1\le24$ and $g_2\le18$.
+\end{prop}
+
+\section{Proof of Theorems \ref{main} and \ref{uncond}}
+
+By Section~\ref{lower} and \eqref{kummer}, $32\le\operatorname{rank}E+\dim\Sha[2]=\dim\Sel_2$. Corollary~\ref{cor:sel} bounds this by $g_1+8$, resp.\ $g_2+14$. This is the inequality of Theorem~\ref{uncond}, and gives $g_1\ge24$, $g_2\ge18$. The subgroup statements of Theorem~\ref{uncond} are proved in Section~\ref{groups}.
+
+With Proposition~\ref{gbound} all inequalities are equalities: $\dim\Sel_2=32=\operatorname{rank}E(\Q)$, $g_1=24$, $g_2=18$, and $\Sha(E/\Q)[2]=0$ by \eqref{kummer}. A nonzero 2-primary group has an element of order 2, so $\Sha(E/\Q)[2^\infty]=0$. The submitted points have independent images in the 32-dimensional space $E(\Q)/2E(\Q)$, so they span it. If $\Gamma$ is the subgroup they generate, $E(\Q)=\Gamma+2E(\Q)$; as the ranks agree, $E(\Q)/\Gamma$ is finite, and it equals twice itself, so its order is odd. Finally, Jain's checker computes $E(\Q)_{\mathrm{tors}}=0$ for both curves, so $E(\Q)\cong\Z^{32}$. (Only $E(\Q)[2]=0$ is used elsewhere.) \qed
+
+Jain's checker reaches the bound 32 by its own route as well: it combines the class group bound with a Brumer--Kramer local count and 2-parity, the root number being $+1$ for both curves. The argument above needs no parity input.
+
+\section{The 2-primary class groups}\label{groups}
+
+For a finite abelian group $A$ let $n_m(A)$ be the number of cyclic factors of $A_2$ of order at least $2^m$, so $n_1=\dim A[2]$ and $n_m$ is additive in direct sums.
+
+\begin{lem}\label{nm}
+Let $K$ be a number field whose only roots of unity are $\pm1$, with unit rank $u$, and let $d=2^m$.
+\begin{enumerate}
+\item[\textup{(a)}] Suppose $(\beta_i)=\mathfrak a_i^d$ for $i=1,\dots,k$, and that at some degree-one primes of odd norm $\equiv1\pmod4$, at which all $\beta_i$ are units, the $k\times\ell$ matrix of quadratic residue symbols of the $\beta_i$ has rank $b$ over $\F_2$. Then $n_m(\Cl(K))\ge b-u$.
+\item[\textup{(b)}] For any classes $c_1,\dots,c_k$ killed by $2^m$ and characters $\psi_1,\dots,\psi_\ell$ of $\Cl(K)/2\Cl(K)$, the matrix $(\psi_j(c_i))$ has rank at most $g-n_{m+1}(\Cl(K))$.
+\item[\textup{(c)}] If classes $c_1,\dots,c_k$ of order dividing 2 and characters $\psi_1,\dots,\psi_k$ give an invertible matrix $(\psi_j(c_i))$, then the $c_i$ generate a direct summand of $\Cl(K)$ isomorphic to $C_2^k$.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(a) The map $x\mapsto\prod_i[\mathfrak a_i]^{x_id/2}$ from $\F_2^k$ lands in $\Cl[2]\cap2^{m-1}\Cl$, which has dimension $n_m$. If $x$ is in its kernel then $\prod\mathfrak a_i^{x_id/2}=(\gamma)$ and $\prod\beta_i^{x_i}=\varepsilon\gamma^2$ with $\varepsilon$ a unit, so the row of symbols of $\prod\beta_i^{x_i}$ is that of $\varepsilon$. The symbols kill $-1$, so these rows span at most $u$ dimensions. Hence $b\le n_m+u$.
+(b) In $C_{2^e}$ the subgroup killed by $2^m$ maps onto $C_{2^e}/2C_{2^e}$ when $e\le m$ and to zero when $e>m$. So the image of $\Cl[2^m]$ in $\Cl/2\Cl$ has dimension $g-n_{m+1}$.
+(c) The $c_i$ generate a group of exponent 2 that maps onto $\F_2^k$ under $(\psi_j)$, so it is $C_2^k$ and the composition with the inverse matrix is a retraction.
+\end{proof}
+
+\paragraph{Characters from the points.} Let $X_i=N_i/D_i$ in lowest terms. The program \code{certificates/unramified.py} computes, at every place where some $\delta_v$ can ramify, the local classes of the 32 points modulo the everywhere unramified classes, by exact $p$-adic and real computations (Hensel lifts, unit square classes modulo 8 at $p=2$). It finds a 24-dimensional space $\mathcal H_1$ (resp.\ 18-dimensional $\mathcal H_2$) of products of the $X_i-\theta$ whose classes are unramified at every place, real places included. Since the 32 classes are independent in $K^\times/K^{\times2}$ (Section~\ref{lower}), these give 24 (resp.\ 18) independent characters of $\Cl(K)$ by class field theory. The products with even valuation everywhere form a space $\mathcal Z_i$ of dimension 25 (resp.\ 20); for $z\in\mathcal Z$ write $(z)=\mathfrak a_z^2$. The programs \code{upper/artin.py} (Jacobi symbols) and, during development, an ideal-by-ideal computation with local Hilbert symbols in PARI/GP evaluated the pairing $\chi_h(\mathfrak a_z)$, $h\in\mathcal H$, $z\in\mathcal Z$; they agree on all 960 entries. Its rank is 23 for $K_1$ and 17 for $K_2$. By Lemma~\ref{nm}(c), $\Cl(K_1)$ has a direct summand $C_2^{23}$ and $\Cl(K_2)$ a direct summand $C_2^{17}$.
+
+\paragraph{Fourth and eighth powers.} The files \code{upper/full-9196.txt.gz} and \code{full-9197.txt.gz} give products $\beta_i$ of the witness relations, two for $K_1$ with $(\beta_i)=\mathfrak a_i^4$ and three for $K_2$ with $(\beta_i)=\mathfrak a_i^8$. The program \code{upper/powers.py} recomputes the signed divisors and checks divisibility by $d$ at every prime; \code{points/checkpowers.py} repeats this with independent character evaluation. The residue symbols at the degree-one primes $(8388833,528196)$, $(8388841,3214513)$ for $K_1$ and $(8388617,3358532)$, $(8388697,8037930)$, $(8388833,1306277)$ for $K_2$, primes beyond every prime in the relations and $\equiv1\pmod4$, give matrices of rank 2 and 3. With $u=1$ and $u=2$, Lemma~\ref{nm}(a) gives $n_2(\Cl(K_1))\ge1$ and $n_3(\Cl(K_2))\ge1$.
+
+\paragraph{Proof of the subgroup statements in Theorem~\ref{uncond}.} Write $\Cl(K_1)=C_2^{23}\oplus B$. Then $n_2(B)=n_2(\Cl(K_1))\ge1$, so $B$ has an element of order exactly 4, and $C_2^{23}\times C_4\subset\Cl(K_1)$. In the same way $C_2^{17}\times C_8\subset\Cl(K_2)$. \qed
+
+\paragraph{Proof of Theorem~\ref{class}.} Assume now $g_1=24$, $g_2=18$. Then $\dim\mathcal H=g$, so $\mathcal H$ is the full character group of $\Cl/2\Cl$. The map $z\mapsto[\mathfrak a_z]$ from the group of square classes with square norm and even valuations onto $\Cl[2]$ is surjective (adjust the sign of a generator of $\mathfrak a^2$ by $-1$) with kernel the square-norm units, of dimension $u$; since $\dim\mathcal Z=g+u$, the $[\mathfrak a_z]$ span $\Cl[2]$. From the direct summand $C_2^{g-1}$ and $\dim\Cl[2]=g$, $\Cl_2\cong C_2^{g-1}\times C_{2^e}$ with $e\ge2$ by the previous paragraph. The pairing of rank $g-1$ has a one-dimensional left kernel in $\mathcal H$, a character $\chi_*$ vanishing on $\Cl[2]$; in $C_2^{g-1}\times C_{2^e}$ the only such nonzero character reads the parity of the last coordinate. The programs find $\chi_*(\mathfrak a_i)=-1$ for every $i$, so each $[\mathfrak a_i]$ has odd last coordinate and order at least $2^e$. Since $\mathfrak a_i^d$ is principal, $2^e\le d$, and with the lower bound, $2^e=d$: $e=2$ for $K_1$ and $e=3$ for $K_2$. (Equivalently, the $g$ classes $[\mathfrak a_z],[\mathfrak a_1]$ give a matrix of rank $g$ against $\mathcal H$, and Lemma~\ref{nm}(b) gives $n_{m+1}=0$.)
+
+Narrow groups. $K_1$ has one real place and $N(-1)=-1$, so every principal ideal has a positive generator and $\Cl^+(K_1)=\Cl(K_1)$. For $K_2$ the kernel of $\Cl^+\to\Cl$ is $\{\pm1\}^3$ modulo the signs of units. Order the real embeddings by increasing root and record negative signs as a 3-bit mask. Exact sign computations (\code{points/checkpowers.py}) give masks $7,0,1$ for $\beta_1,\beta_2,\beta_3$. All three $[\mathfrak a_i]$ have the same fourth power, the element of order two in $C_8$, so $\beta_1\beta_2$ and $\beta_1\beta_3$ are units times squares; their residue rows are independent, so with $-1$ they span the units modulo squares. Their sign masks $7$ and $6$, with $7$ for $-1$, span $\{0,1,6,7\}$, so the kernel of $\Cl^+\to\Cl$ has order 2. Every class $[\mathfrak a_z]$ lifts to a narrow class of order dividing 2: $z$ has sign mask $0$ or $6$, because $F(X)=Y^2>0$ puts $X$ either above all three roots or between the two smaller ones, and multiplying by a unit of mask $6$ makes the generator totally positive. And $-\beta_1$ is totally positive, so the narrow class of $\mathfrak a_1$ has order 8. Lifting a cyclic decomposition of $\Cl(K_2)_2$ built from $[\mathfrak a_1]$ and 17 of the $[\mathfrak a_z]$ gives a section of $\Cl^+(K_2)_2\to\Cl(K_2)_2$, so $\Cl^+(K_2)_2\cong C_2\times C_2^{17}\times C_8$. \qed
+
+The odd parts of the class groups are not determined.
+
+\section{Computations}\label{comp}
+
+All computations use exact integer and rational arithmetic; PARI/GP \cite{PARI} is used for primality proofs, maximal orders, prime decomposition and root finding. Table~\ref{tab:deps} lists which result uses which program. All programs and certificates are in \code{check/} of \cite{Repo}; \code{sh check/replay.sh full} runs everything, and each script stops at the first failed assertion. Jain's \code{rankbound} is free software under GPL-2.0-or-later and is not included; the replay uses version 3.2.0, commit \code{7783c50625594480a52da54528a619d6bb09b4a7} of \url{https://github.com/rjain2470/rankbound}, checker hash \code{b8d6db86468ca9d4}. The two witnesses (65 and 24 MB of JSON) ship compressed with \code{xz}; the replay checks the SHA-256 digests of the JSON against those recorded in the checker's verdicts.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}p{0.36\textwidth}p{0.42\textwidth}l@{}}
+\toprule
+Step & Program & Zeta input\\
+\midrule
+Points, independence, $E[2](\Q)=0$ (\S\ref{lower}) & \code{check.py}; also Jain's checker & none\\
+Local bound, Table~\ref{tab:local} (\S\ref{descent}) & \code{descent/local\_caps.py} & none\\
+$g\le24$, $g\le18$ (Prop.~\ref{gbound}) & Jain's checker via \code{descent/verify.py}; \code{upper/audit.py}, \code{weights.py}, \code{rank.cpp} & Z$(K)$\\
+Characters $\mathcal H$, pairing (\S\ref{groups}) & \code{certificates/unramified.py}, \code{upper/artin.py} & none\\
+Powers, residue ranks, signs (\S\ref{groups}) & \code{upper/powers.py}, \code{certificates/higher\_review.py}, \code{points/checkpowers.py} & none\\
+Exact class group structure & combination of the above & Z$(K)$, via $g$\\
+\bottomrule
+\end{tabular}
+\caption{Dependencies.}\label{tab:deps}
+\end{table}
+
+On 28 December 2026 we reran all of it from the release folder on an Apple Silicon Mac with Python 3.10 and PARI/GP 2.19.1: the lower bounds, the local bounds and both runs of Jain's checker (about 80 seconds in total), the second class group check (about 150 seconds and 2 GB of memory) and the class group structure checks (about 35 seconds). All passed; the output is in \code{check/expected-output.txt}. The timestamps and file digests of the regenerated \code{.gz} files in the checker's verdicts differ from run to run.
+
+\section*{Contributions and use of AI}
+
+The 32 points on each curve are FNacc's, from their submission to the ICARM database. Everything else was found and written by AI systems run by Mack Grenfell. GPT-6.3 Astra, working in Codex, computed the class group witnesses with Jain's solver, wrote the local argument, the second class group verifier and the programs for the 2-primary class groups. Claude Opus 5.5 re-derived the local lemma and the group-theoretic arguments, checked the scope of the zeta input, reran all the checks from the release folder and wrote this text. No person has checked the proofs. The paper has not been peer reviewed. The programs check the computations listed in Table~\ref{tab:deps}; they do not check the text, and there is no formal proof of any statement here.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{10}
+\bibitem{BDF} K. Belabas, F. Diaz y Diaz and E. Friedman, \emph{Small generators of the ideal class group}, Math. Comp. \textbf{77} (2008), 1185--1197. \href{https://doi.org/10.1090/S0025-5718-07-02003-0}{doi:10.1090/S0025-5718-07-02003-0}.
+\bibitem{BK} A. Brumer and K. Kramer, \emph{The rank of elliptic curves}, Duke Math. J. \textbf{44} (1977), 715--743.
+\bibitem{Cassels} J. W. S. Cassels, \emph{Lectures on Elliptic Curves}, London Math. Soc. Student Texts \textbf{24}, Cambridge University Press, 1991.
+\bibitem{Dujella} A. Dujella, \emph{History of elliptic curves rank records}, \url{https://dujella.github.io/tors/rankhist.html}.
+\bibitem{Elkies} N. D. Elkies, \emph{$\Z^{28}$ in $E(\Q)$, etc.}, Number Theory Listserver, May 2006.
+\bibitem{EK} N. D. Elkies and Z. Klagsbrun, \emph{$\Z^{29}$ in $E(\Q)$}, Number Theory Listserver, August 2024.
+\bibitem{GM} L. Grenié and G. Molteni, \arxiv{1607.02430}, \S2.
+\bibitem{ICARM} Institute for Computer-Aided Reasoning in Mathematics (ICARM), \emph{Elliptic Curve Rank Leaderboard}, \url{https://elliptic-rank.icarm.cloud}, curves 9196 and 9197, retrieved 28 December 2026.
+\bibitem{Jain} R. Jain, \emph{rankbound}, version 3.2.0, \url{https://github.com/rjain2470/rankbound}, commit \code{7783c506}; witness database \href{https://doi.org/10.5281/zenodo.23479585}{doi:10.5281/zenodo.23479585}.
+\bibitem{KSW} Z. Klagsbrun, T. Sherman and J. Weigandt, \emph{The Elkies curve has rank 28 subject only to GRH}, Math. Comp. \textbf{88} (2019), 837--846. \href{https://doi.org/10.1090/mcom/3348}{doi:10.1090/mcom/3348}, \arxiv{1606.07178}.
+\bibitem{OpenAI} OpenAI, \emph{Lean proofs in the repository openai/math}, \url{https://github.com/openai/math}, commit \code{0a7d702ba75d}, December 2026.
+\bibitem{PARI} The PARI Group, \emph{PARI/GP}, version 2.19.1, \url{https://pari.math.u-bordeaux.fr}.
+\bibitem{Repo} M. Grenfell, \emph{Two elliptic curves of rank exactly 32: programs and certificates}, \url{https://github.com/macklpgr/rank-32-curves}, version 1.0.0, 2026.
+\bibitem{SS} E. F. Schaefer and M. Stoll, \emph{How to do a $p$-descent on an elliptic curve}, Trans. Amer. Math. Soc. \textbf{356} (2004), 1209--1231.
+\bibitem{Sutherland} A. V. Sutherland, web page reporting independent checks of the Lean proof of \cite{OpenAI}, \href{https://math.mit.edu/~drew/erh/}{\texttt{https://math.mit.edu/\textasciitilde drew/erh/}}, checks of 12 and 24 December 2026, read 28 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
