@@ -1,5 +1,7 @@
 # Two elliptic curves of rank exactly 32
 
+[Hexagon 2612.10830](https://hexagonmath.org/2612.10830) · [interactive page](https://onlytheorems.com/paper/rank-32-curves)
+
 The elliptic curves [ICARM 9196](https://elliptic-rank.icarm.cloud/curve/9196) and [ICARM 9197](https://elliptic-rank.icarm.cloud/curve/9197) each have 32 independent rational points. FNacc found the points and submitted them to the ICARM rank database on 27 December 2026. This repository proves the matching upper bound: **both curves have Mordell–Weil rank exactly 32.**
 
 For each curve:
